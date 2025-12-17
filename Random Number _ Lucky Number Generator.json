@@ -1,0 +1,82 @@
+{
+  "name": "Random Number / Lucky Number Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "lucky-number",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "18c170dd-e5dc-47d5-92c6-18f6a2f6f952",
+      "name": "Webhook",
+      "webhookId": "422fd79b-7a60-45b3-a53d-974f186c1b84"
+    },
+    {
+      "parameters": {
+        "jsCode": "const luckyNumber = Math.floor(Math.random() * 10) + 1;\n\nreturn [\n  {\n    json: {\n      lucky_number: luckyNumber,\n      message: `🍀 Your lucky number today is ${luckyNumber}`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "275de8ba-7b1a-4441-bdeb-74ec383b1b47",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "393c1c48-89ee-42ab-9871-d8aabe377cb3",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "eb2b5a8d-5941-4537-9c8b-727fca5d7be6",
+  "meta": {
+    "instanceId": "07b68436b7cae35b1aacce4ed54533dcfcb1a41e7bcb72aadc6de469dc8bb7c4"
+  },
+  "id": "iw99NSgUycDdv2CU",
+  "tags": []
+}
